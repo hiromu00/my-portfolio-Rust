@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site_title }}</title>
+  <meta name="description" content="{{ name }} のポートフォリオサイト。プロジェクト紹介・スキルセット・お問い合わせ。">
+  <meta name="description" content="バックエンドエンジニア Your Nameのポートフォリオサイト。プロジェクト紹介・スキルセット・お問い合わせ。">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/static/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+  <!-- ヘッダー -->
+  <header id="site-header">
+    <nav class="header-nav">
+      <!-- ロゴ -->
+      <button class="header-logo" onclick="scrollToSection('#hero')">
+        ~/Your-Name
+      </button>
+
+      <!-- デスクトップナビ -->
+      <div class="desktop-nav">
+        {% for item in nav_items %}
+        <button class="nav-link" onclick="scrollToSection('{{ item.href }}')">
+          {{ item.label }}
+        </button>
+        {% endfor %}
+      </div>
+
+      <!-- モバイルメニューボタン -->
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く">
+        <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- モバイルメニュー -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-inner">
+        {% for item in nav_items %}
+        <button class="mobile-nav-link" onclick="scrollToSection('{{ item.href }}')">
+          {{ item.label }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" role="main">
+    <!-- Hero セクション -->
+    <section id="hero" aria-label="自己紹介" class="hero-section">
+      <div class="hero-container">
+        <!-- ターミナルウィンドウ -->
+        <div class="terminal-window glow-box">
+          <!-- ターミナルヘッダー -->
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <span class="terminal-title">{{ hero_terminal_header }}</span>
+          </div>
+
+          <!-- ターミナルコンテンツ -->
+          <div class="terminal-content">
+            <div class="terminal-text"><span class="typed-text" id="typed-text"></span><span
+                class="terminal-cursor"></span></div>
+          </div>
+        </div>
+
+        <!-- CTA ボタン -->
+        <div class="hero-cta-wrapper">
+          <a href="{{ hero_cta_href }}" class="hero-cta">
+            {{ hero_cta_label }}
+          </a>
+        </div>
+
+        <!-- スクロールインジケーター -->
+        <div class="scroll-indicator">
+          <div class="bounce" aria-hidden="true">
+            <svg class="scroll-arrow" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects セクション -->
+    <section id="projects" aria-label="プロジェクト" class="section">
+      <div class="section-container-wide">
+        <h2 class="section-title glow-text">{{ projects_section_title }}</h2>
+        <p class="section-subtitle">// 個人プロジェクトの紹介</p>
+
+        <div class="projects-grid">
+          {% for project in projects %}
+          <div class="project-card" id="project-{{ loop.index0 }}">
+            <!-- プロジェクト画像プレースホルダー -->
+            <div class="project-image">
+              <div class="project-image-inner">
+                <div class="project-emoji">
+                  {% if loop.index0 == 0 %}🤖{% elif loop.index0 == 1 %}📋{% elif loop.index0 == 2 %}🃏{% elif
+                  loop.index0 == 3 %}🎮{% elif loop.index0 == 4 %}⚫{% elif loop.index0 == 5 %}📱{% else %}💡{% endif %}
+                </div>
+                <span class="project-image-label">// screenshot coming soon</span>
+              </div>
+              <div class="project-image-overlay"></div>
+            </div>
+
+            <!-- プロジェクト情報 -->
+            <div class="project-info">
+              <h3 class="project-title">{{ project.title }}</h3>
+              <p class="project-description">{{ project.description }}</p>
+
+              <!-- 使用技術タグ -->
+              <div class="tech-tags">
+                {% for tech in project.technologies %}
+                <span class="tech-tag">{{ tech }}</span>
+                {% endfor %}
+              </div>
+
+              <!-- リンク・詳細ボタン -->
+              <div class="project-links">
+                {% if let Some(url) = project.github_url %}
+                <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="project-link"
+                  aria-label="{{ project.title }} の GitHub リポジトリを開く">
+                  <svg class="link-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                  </svg>
+                  GitHub
+                </a>
+                {% endif %}
+                {% if let Some(url) = project.demo_url %}
+                <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="project-link"
+                  aria-label="{{ project.title }} のデモを見る">
+                  <svg class="link-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  Demo
+                </a>
+                {% endif %}
+                {% if project.long_description.is_some() %}
+                <button class="project-detail-btn" onclick="toggleProject('{{ loop.index0 }}')">
+                  {{ projects_detail_label }}
+                </button>
+                {% endif %}
+              </div>
+
+              <!-- 展開エリア：詳細情報 -->
+              {% if project.long_description.is_some() %}
+              <div class="project-expanded" id="project-expanded-{{ loop.index0 }}">
+                {% if let Some(desc) = project.long_description %}
+                <div class="expanded-block">
+                  <h4 class="expanded-label expanded-label-cyan">// 概要</h4>
+                  <p class="expanded-text">{{ desc }}</p>
+                </div>
+                {% endif %}
+                {% if let Some(challenge) = project.challenge %}
+                <div class="expanded-block">
+                  <h4 class="expanded-label expanded-label-yellow">// 課題</h4>
+                  <p class="expanded-text">{{ challenge }}</p>
+                </div>
+                {% endif %}
+                {% if let Some(solution) = project.solution %}
+                <div class="expanded-block">
+                  <h4 class="expanded-label expanded-label-green">// 解決策</h4>
+                  <p class="expanded-text">{{ solution }}</p>
+                </div>
+                {% endif %}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- About セクション -->
+    <section id="about" aria-label="自己紹介" class="section">
+      <div class="section-container">
+        <h2 class="section-title glow-text">{{ about_section_title }}</h2>
+
+        <div class="about-card">
+          <div class="about-status">
+            <div class="status-dot"></div>
+            <span class="status-text">online</span>
+          </div>
+
+          <p class="about-text">{{ about }}</p>
+
+          <div class="about-grid">
+            <div class="about-item">
+              <div class="about-item-label">// 得意領域</div>
+              <div class="about-item-value">バックエンド設計・構築</div>
+            </div>
+            <div class="about-item">
+              <div class="about-item-label">// 関心分野</div>
+              <div class="about-item-value">AI / クラウドインフラ</div>
+            </div>
+            <div class="about-item">
+              <div class="about-item-label">// モットー</div>
+              <div class="about-item-value">動くものを作ること</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills セクション -->
+    <section id="skills" aria-label="スキルセット" class="section">
+      <div class="section-container-wide">
+        <h2 class="section-title glow-text">{{ skills_section_title }}</h2>
+        <p class="section-subtitle">// 業務・個人プロジェクトで活用している技術スタック</p>
+
+        <div class="skills-grid">
+          {% for skill_group in skills %}
+          <div class="skill-card{% if loop.index0 == 0 %} skill-card-wide{% endif %}">
+            <div class="skill-header">
+              <div class="skill-dot"></div>
+              <h3 class="skill-category">{{ skill_group.category }}</h3>
+            </div>
+            <div class="skill-items">
+              {% for skill in skill_group.items %}
+              <span class="skill-tag">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact セクション -->
+    <section id="contact" aria-label="連絡先" class="section">
+      <div class="section-container contact-center">
+        <h2 class="section-title glow-text">{{ contact_section_title }}</h2>
+        <p class="section-subtitle">{{ contact_message }}</p>
+
+        <div class="contact-links">
+          <!-- Email -->
+          <a href="mailto:{{ contact.email }}" class="contact-card">
+            <div class="contact-icon-wrapper">
+              <svg class="contact-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="contact-text">
+              <div class="contact-label">Email</div>
+              <div class="contact-value">{{ contact.email }}</div>
+            </div>
+          </a>
+
+          <!-- GitHub -->
+          <a href="{{ contact.github_url }}" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div class="contact-icon-wrapper">
+              <svg class="contact-icon-fill" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </div>
+            <div class="contact-text">
+              <div class="contact-label">GitHub</div>
+              <div class="contact-value">github.com/yourusername</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- フッター -->
+        <div class="footer">
+          <p class="footer-text">© 2026 Your Name — Built with Rust &amp; Actix Web</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- ヘッダースクロールエフェクト ---
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('header-scrolled');
+      } else {
+        header.classList.remove('header-scrolled');
+      }
+    });
+
+    // --- モバイルメニュー開閉 ---
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconPath = document.getElementById('menu-icon-path');
+    let isMobileMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      isMobileMenuOpen = !isMobileMenuOpen;
+      mobileMenu.classList.toggle('mobile-menu-open', isMobileMenuOpen);
+      menuIconPath.setAttribute('d', isMobileMenuOpen
+        ? 'M6 18L18 6M6 6l12 12'
+        : 'M4 6h16M4 12h16M4 18h16'
+      );
+    });
+
+    // --- スムーズスクロール ---
+    function scrollToSection(href) {
+      isMobileMenuOpen = false;
+      mobileMenu.classList.remove('mobile-menu-open');
+      menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      const el = document.querySelector(href);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // --- プロジェクト展開/折りたたみ ---
+    let expandedProjectIndex = null;
+
+    function toggleProject(index) {
+      const prevExpanded = document.getElementById('project-expanded-' + expandedProjectIndex);
+      const prevCard = document.getElementById('project-' + expandedProjectIndex);
+      const prevBtn = prevCard ? prevCard.querySelector('.project-detail-btn') : null;
+
+      // 以前の展開を閉じる
+      if (prevExpanded && expandedProjectIndex !== index) {
+        prevExpanded.classList.remove('expanded-open');
+        prevCard.classList.remove('project-card-expanded');
+        if (prevBtn) prevBtn.textContent = '{{ projects_detail_label }}';
+      }
+
+      const expanded = document.getElementById('project-expanded-' + index);
+      const card = document.getElementById('project-' + index);
+      const btn = card.querySelector('.project-detail-btn');
+
+      if (expandedProjectIndex === index) {
+        // 同じカードを閉じる
+        expanded.classList.remove('expanded-open');
+        card.classList.remove('project-card-expanded');
+        btn.textContent = '{{ projects_detail_label }}';
+        expandedProjectIndex = null;
+      } else {
+        // 新しいカードを開く
+        expanded.classList.add('expanded-open');
+        card.classList.add('project-card-expanded');
+        btn.textContent = '{{ projects_close_label }}';
+        expandedProjectIndex = index;
+      }
+    }
+
+    // --- ターミナルタイプライターエフェクト ---
+    (function () {
+      const fullText = [
+        `{{ hero_prompt_user }} {{ name }}`,
+        ``,
+        `{{ hero_prompt_role }} {{ tagline }}`,
+        ``,
+        `{{ hero_prompt_mission }}`,
+        `{{ mission }}`
+      ].join('\n');
+      const typedEl = document.getElementById('typed-text');
+      let index = 0;
+
+      const timer = setInterval(() => {
+        if (index < fullText.length) {
+          typedEl.textContent = fullText.slice(0, index + 1);
+          index++;
+        } else {
+          clearInterval(timer);
+        }
+      }, 25);
+    })();
+  </script>
+</body>
+
+</html>

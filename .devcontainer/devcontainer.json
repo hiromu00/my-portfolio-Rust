@@ -1,0 +1,26 @@
+{
+  "name": "my-portfolio-Rust",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspaces/my-portfolio-Rust",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/my-portfolio-Rust,type=bind,consistency=cached",
+  "forwardPorts": [
+    8080
+  ],
+  "postCreateCommand": "cargo build",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "rust-analyzer.check.command": "clippy",
+        "rust-analyzer.linkedProjects": [
+          "/workspaces/my-portfolio-Rust/Cargo.toml"
+        ]
+      },
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "vadimcn.vscode-lldb"
+      ]
+    }
+  }
+}
